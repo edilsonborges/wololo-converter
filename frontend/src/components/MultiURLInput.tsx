@@ -140,7 +140,7 @@ export const MultiURLInput: FC<MultiURLInputProps> = ({ onUrlsChange, disabled, 
 
       {/* Supported platforms hint */}
       {!text && (
-        <div className="flex items-center justify-center gap-4 text-text-muted text-sm">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-text-muted text-sm">
           <span>Supported:</span>
           {Object.entries(PLATFORMS).map(([key, platform]) => (
             <span key={platform.name} className="flex items-center gap-1.5">

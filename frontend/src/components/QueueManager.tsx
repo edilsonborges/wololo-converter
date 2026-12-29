@@ -152,7 +152,7 @@ export const QueueManager: FC<QueueManagerProps> = ({
           transition-all duration-200
         `}
       >
-        <div className="flex items-start gap-3">
+        <div className="flex flex-wrap sm:flex-nowrap items-start gap-x-3 gap-y-1">
           {/* Drag handle for pending items */}
           {isDraggable && item.status === 'pending' && (
             <div className="flex-shrink-0 text-text-muted mt-1">
@@ -167,7 +167,7 @@ export const QueueManager: FC<QueueManagerProps> = ({
 
           {/* Content */}
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-x-2 gap-y-1 mb-1">
               <span className={`text-xs px-2 py-0.5 rounded-full ${statusStyle.bg} ${statusStyle.text}`}>
                 {progress ? JOB_STATUS_MAP[progress.status] || statusStyle.label : statusStyle.label}
               </span>
@@ -191,12 +191,12 @@ export const QueueManager: FC<QueueManagerProps> = ({
                 </span>
               ) : null}
               {(item.progress?.title || item.label) && (
-                <span className="text-sm text-text-primary font-medium truncate">
+                <span className="order-last sm:order-none w-full sm:w-auto text-sm text-text-primary font-medium truncate">
                   {item.progress?.title || item.label}
                 </span>
               )}
               {item.startedAt !== undefined && item.status !== 'pending' && (
-                <span className="ml-auto flex-shrink-0">
+                <span className="sm:ml-auto flex-shrink-0">
                   <ElapsedTime
                     startedAt={item.startedAt}
                     endedAt={item.status === 'active' || item.status === 'resolving' ? undefined : item.completedAt}
@@ -239,7 +239,7 @@ export const QueueManager: FC<QueueManagerProps> = ({
           </div>
 
           {/* Actions */}
-          <div className="flex-shrink-0 flex items-center gap-1">
+          <div className="w-full sm:w-auto flex-shrink-0 flex items-center justify-end gap-1">
             {/* Download button for completed items */}
             {item.status === 'completed' && item.jobId && (
               <button
@@ -367,23 +367,23 @@ export const QueueManager: FC<QueueManagerProps> = ({
       </div>
 
       {/* Queue stats */}
-      <div className="flex items-center gap-4 text-sm">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-text-muted"></span>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <div className="flex items-center gap-2 whitespace-nowrap">
+          <span className="w-2 h-2 flex-shrink-0 rounded-full bg-text-muted"></span>
           <span className="text-text-muted">Pending: {pendingItems.length}</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-info animate-pulse"></span>
+        <div className="flex items-center gap-2 whitespace-nowrap">
+          <span className="w-2 h-2 flex-shrink-0 rounded-full bg-info animate-pulse"></span>
           <span className="text-text-muted">Active: {activeItems.length}</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-success"></span>
+        <div className="flex items-center gap-2 whitespace-nowrap">
+          <span className="w-2 h-2 flex-shrink-0 rounded-full bg-success"></span>
           <span className="text-text-muted">Completed: {completedItems.length}</span>
         </div>
         {completedItems.length > 0 && (
           <button
             onClick={onClearCompleted}
-            className="ml-auto text-xs text-text-muted hover:text-text-primary transition-colors"
+            className="ml-auto whitespace-nowrap text-xs text-text-muted hover:text-text-primary transition-colors"
           >
             Clear completed
           </button>

@@ -27,7 +27,7 @@ export const ElapsedTime: FC<ElapsedTimeProps> = ({ startedAt, endedAt, label })
       data-testid="elapsed-time"
     >
       <Icon name="clock" size="xs" />
-      {label ? `${label} ` : ''}
+      {label && <span className="hidden sm:inline">{label} </span>}
       {formatElapsed(elapsed)}
     </span>
   );
